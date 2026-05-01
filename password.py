@@ -8,6 +8,10 @@ try:
 except:
     print("Please enter a valid number")
     exit()
+    
+if length <= 0:
+    print("Length must be greater than 0")
+    exit()
 
 use_numbers = input("Include numbers? (y/n): ")
 use_symbols = input("Include symbols? (y/n): ")
@@ -26,10 +30,14 @@ except:
     print("Please enter a valid number")
     exit()
 
-print("\nGenerated Passwords:\n")
+if count <= 0:
+    print("Count must be greater than 0")
+    exit()
+
+print("\n--- Generated Passwords ---\n")
 
 for i in range(count):
-    password = ""
-    for j in range(length):
-        password += random.choice(characters)
+    password_list = [random.choice(characters) for _ in range(length)]
+    random.shuffle(password_list)
+    password = "".join(password_list)
     print(f"{i+1}. {password}")
